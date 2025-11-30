@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peluches de Navidad - Tienda Online</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header y Navegación */
+        header {
+            background: linear-gradient(135deg, #d41f1f 0%, #b91616 100%);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: white;
+            transition: transform 0.3s;
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ffd700;
+            color: #d41f1f;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* Secciones */
+        section {
+            display: none;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(228, 11, 11, 0.7), rgba(252, 0, 0, 0.7)), 
+                        url('https://www.google.com/url?sa=i&url=https%3A%2F%2Fvitalogycraft.com%2F%3Fe%3D68938341011240&psig=AOvVaw3wrB37SvqZtq0ieDLHspcP&ust=1764615519809000&source=images&cd=vfe&opi=89978449&ved=0CBUQjRxqFwoTCMjO_obHmpEDFQAAAAAdAAAAABAE') center/cover;
+            color: white;
+            text-align: center;
+            padding: 150px 20px;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #ffd700;
+            color: #d41f1f;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background: #ffed4e;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Home */
+        .info-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin: 60px 0;
+        }
+
+        .info-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #d41f1f;
+        }
+
+        .info-text p {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .hours {
+            background: #f8f8f8;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .hours h3 {
+            color: #d41f1f;
+            margin-bottom: 10px;
+        }
+
+        .hours p {
+            margin: 8px 0;
+        }
+
+        .products-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: #f0f0f0;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #d41f1f;
+            margin-bottom: 8px;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 10px;
+            background: #d41f1f;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .add-to-cart-btn:hover {
+            background: #b91616;
+            transform: scale(1.02);
+        }
+
+        /* Página de Productos */
+        .filters {
+            display: flex;
+            gap: 10px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid #d41f1f;
+            background: white;
+            color: #d41f1f;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active {
+            background: #d41f1f;
+            color: white;
+        }
+
+        .filter-btn:hover {
+            background: #d41f1f;
+            color: white;
+        }
+
+        /* Carrito */
+        .cart-container {
+            min-height: 60vh;
+        }
+
+        .cart-items {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 100px 1fr auto auto;
+            gap: 20px;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            background: #f9f9f9;
+            margin-bottom: 10px;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .cart-item-details h3 {
+            color: #d41f1f;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-details p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .quantity-control {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .quantity-control button {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #d41f1f;
+            background: white;
+            color: #d41f1f;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .quantity-control button:hover {
+            background: #d41f1f;
+            color: white;
+        }
+
+        .remove-btn {
+            background: #ff4444;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .remove-btn:hover {
+            background: #cc0000;
+        }
+
+        .cart-summary {
+            background: linear-gradient(135deg, #d41f1f 0%, #b91616 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: right;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .summary-row.total {
+            font-size: 1.8rem;
+            font-weight: bold;
+            border-top: 2px solid rgba(255,255,255,0.3);
+            padding-top: 15px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 15px;
+            background: #ffd700;
+            color: #d41f1f;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background: #ffed4e;
+            transform: scale(1.02);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-cart h2 {
+            color: #d41f1f;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 60px;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .info-section {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .cart-item {
+                grid-template-columns: 80px 1fr;
+                gap: 15px;
+            }
+
+            .cart-item-image {
+                width: 80px;
+                height: 80px;
+            }
+
+            .quantity-control,
+            .remove-btn {
+                grid-column: 2;
+                justify-self: start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <span class="logo-icon">🎄</span>
+                    <span>Peluches de Navidad</span>
+                    <span class="logo-icon">🎄</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a onclick="showSection('home')">Inicio</a></li>
+                    <li><a onclick="showSection('products')">Productos</a></li>
+                    <li><a onclick="showSection('cart')">Carrito</a></li>
+                </ul>
+                <div class="cart-icon" onclick="showSection('cart')">
+                    🛒
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HOME -->
+    <section id="home" class="active">
+        <div class="hero">
+            <h1>🎅 Peluches Navideños Mágicos 🤶</h1>
+            <p>🎁La magia de la Navidad en tus manos🎁</p>
+            <button class="btn" onclick="showSection('products')">Explorar Productos</button>
+        </div>
+
+        <div class="container">
+            <div class="info-section">
+                <div class="info-text">
+                    <h2>Bienvenido a Peluches de Navidad</h2>
+                    <p>Somos tu tienda favorita de peluches navideños únicos y adorables. Cada uno de nuestros productos está cuidadosamente seleccionado para traer alegría y calidez a tu hogar durante las fiestas.</p>
+                    <p>Con más de 50 diseños exclusivos, encontrarás el peluche perfecto para regalos especiales o colecciones personales.</p>
+                    
+                    <div class="hours">
+                        <h3>📞 Horarios de Atención</h3>
+                        <p><strong>Lunes a Domingo:</strong> 8:00 AM - 6:00 PM</p>
+                        <p><strong>Telefono:</strong> +57 300-1234567</p>
+                        <p><strong>Correo:</strong> info@peluchesdenavidad.com</p>
+                    </div>
+                </div>
+                <div>
+                    <img src="https://rincondelparque.com/images/comunicados/2023-01-20-horario/a.jpg" alt="Peluches navideños" style="width: 100%; border-radius: 15px;">
+                </div>
+            </div>
+
+            <h2 style="text-align: center; margin: 60px 0 40px; color: #d41f1f; font-size: 2rem;">Productos Destacados</h2>
+            <div class="products-preview" id="highlightedProducts"></div>
+        </div>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section id="products">
+        <div class="container">
+            <h1 style="margin: 40px 0 20px; color: #d41f1f;">Catálogo de Productos</h1>
+            
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterProducts('todos')">Todos</button>
+                <button class="filter-btn" onclick="filterProducts('santa')">Santa Claus</button>
+                <button class="filter-btn" onclick="filterProducts('renos')">Renos</button>
+                <button class="filter-btn" onclick="filterProducts('munecos')">Muñecos</button>
+                <button class="filter-btn" onclick="filterProducts('animales')">Animales</button>
+            </div>
+
+            <div class="products-preview" id="productsGrid"></div>
+        </div>
+    </section>
+
+    <!-- CARRITO -->
+    <section id="cart">
+        <div class="container cart-container">
+            <h1 style="margin: 40px 0 30px; color: #d41f1f;">🛒 Carrito de Compras</h1>
+            <div id="cartContent"></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Peluches de Navidad. Todos los derechos reservados. Ibero Diego Ortiz 🎄✨</p>
+    </footer>
+
+    <script>
+        // Base de datos de productos
+        const products = [
+            {
+                id: 1,
+                name: 'Santa Claus Gigante',
+                price: 150000,
+                category: 'santa',
+                description: 'Peluche de Santa Claus con detalles bordados',
+                image: 'https://i.pinimg.com/236x/47/56/2a/47562aba720dadea5cd5ba63f942f67e.jpg'
+            },
+            {
+                id: 2,
+                name: 'Reno Rudolf',
+                price: 50000,
+                category: 'renos',
+                description: 'Reno navideño con nariz roja brillante',
+                image: 'https://m.media-amazon.com/images/I/81HBfSP75pL.jpg'
+            },
+            {
+                id: 3,
+                name: 'Muñeco de Nieve',
+                price: 45000,
+                category: 'munecos',
+                description: 'Adorable muñeco de nieve con bufanda',
+                image: 'https://m.media-amazon.com/images/I/71dsw5u6i2L._AC_UF894,1000_QL80_.jpg'
+            },
+            {
+                id: 4,
+                name: 'Oso Polar Navideño',
+                price: 65000,
+                category: 'animales',
+                description: 'Oso polar suave con bufanda navideña',
+                image: 'https://cl-cenco-pim-resizer.ecomm.cencosud.com/unsafe/adaptive-fit-in/792x1068/prd-cl/product-medias/3ad4f86e-408c-4108-9869-0e7fb76e0366/MKDBUKU2R3/MKDBUKU2R3-1/1759505887089-MKDBUKU2R3-1-1.png'
+            },
+            {
+                id: 5,
+                name: 'Duende Navideño',
+                price: 35000,
+                category: 'munecos',
+                description: 'Duende mágico con gorro de campanilla',
+                image: 'https://m.media-amazon.com/images/I/71NVeWWpWQL.jpg'
+            },
+            {
+                id: 6,
+                name: 'Pingüino Festivo',
+                price: 35000,
+                category: 'animales',
+                description: 'Pingüino navideño con accesorios festivos',
+                image: 'https://m.media-amazon.com/images/I/61rkC-St-4L.jpg'
+            },
+            {
+                id: 7,
+                name: 'Santa Mini Set',
+                price: 40000,
+                category: 'santa',
+                description: 'Set de 3 pequeños Santas coleccionables',
+                image: 'https://theminiblock.com/cdn/shop/files/66b16432-f666-ef11-a2ec-00155d112047_92448-MBBL.jpg?v=1728064123&1280w'
+            },
+            {
+                id: 8,
+                name: 'Reno Volador',
+                price: 70000,
+                category: 'renos',
+                description: 'Reno con alas especiales para la magia navideña',
+                image: 'https://http2.mlstatic.com/D_NQ_NP_730874-CBT79379141324_092024-O.webp'
+            },
+            {
+                id: 9,
+                name: 'Trineo Navideño',
+                price: 80000,
+                category: 'munecos',
+                description: 'Peluche con trineo incluido para decoración',
+                image: 'https://duendedeloshilos.es/wp-content/uploads/2021/11/trineo-amigurumi-3-scaled.jpg'
+            },
+            {
+                id: 10,
+                name: 'Árbol de Navidad',
+                price: 30000,
+                category: 'munecos',
+                description: 'Peluche con forma de árbol navideño',
+                image: 'https://verbenaflores.com/cdn/shop/files/IMG_7589-V.jpg?v=1733191741&width=1946'
+            },
+            {
+                id: 11,
+                name: 'Perro Navideño',
+                price: 40000,
+                category: 'animales',
+                description: 'Perro adorable con sombrero navideño',
+                image: 'https://i5-mx.walmartimages.com/gr/images/product-images/img_large/00084299317900L.jpg'
+            },
+            {
+                id: 12,
+                name: 'Papá Noel Premium',
+                price: 95000,
+                category: 'santa',
+                description: 'Edición premium con detalles en relieve',
+                image: 'https://http2.mlstatic.com/D_Q_NP_2X_976936-MCO52376275425_112022-T.webp'
+            }
+        ];
+
+        let cart = [];
+
+        // Mostrar sección
+        function showSection(sectionName) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionName).classList.add('active');
+            window.scrollTo(0, 0);
+            if (sectionName === 'products') loadProducts();
+            if (sectionName === 'cart') updateCart();
+        }
+
+        // Crear HTML del producto
+        function createProductHTML(product) {
+            return `
+                <div class="product-card">
+                    <img src="${product.image}" alt="${product.name}" class="product-image">
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <p style="font-size: 0.9rem; color: #666; margin-bottom: 10px;">${product.description}</p>
+                        <div class="product-price">$${product.price}</div>
+                        <button class="add-to-cart-btn" onclick="addToCart(${product.id})">Agregar al Carrito</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Cargar productos destacados en home
+        function loadHighlighted() {
+            const highlighted = products.slice(0, 6);
+            document.getElementById('highlightedProducts').innerHTML = highlighted.map(createProductHTML).join('');
+        }
+
+        // Cargar todos los productos
+        function loadProducts() {
+            filterProducts('todos');
+        }
+
+        // Filtrar productos
+        function filterProducts(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const filtered = category === 'todos' ? products : products.filter(p => p.category === category);
+            document.getElementById('productsGrid').innerHTML = filtered.map(createProductHTML).join('');
+        }
+
+        // Agregar al carrito
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            updateCartUI();
+            alert(`${product.name} agregado al carrito!`);
+        }
+
+        // Actualizar UI del carrito (contador)
+        function updateCartUI() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        // Mostrar carrito
+        function updateCart() {
+            const cartContent = document.getElementById('cartContent');
+
+            if (cart.length === 0) {
+                cartContent.innerHTML = `
+                    <div class="empty-cart">
+                        <h2>Tu carrito está vacío</h2>
+                        <p style="font-size: 1.1rem; color: #666;">Agrega algunos peluches navideños para comenzar</p>
+                        <button class="btn" style="margin-top: 20px;" onclick="showSection('products')">Ir a Productos</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const cartHTML = `
+                <div class="cart-items">
+                    ${cart.map(item => `
+                        <div class="cart-item">
+                            <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                            <div class="cart-item-details">
+                                <h3>${item.name}</h3>
+                                <p>$${item.price}</p>
+                            </div>
+                            <div class="quantity-control">
+                                <button onclick="changeQuantity(${item.id}, -1)">−</button>
+                                <span>${item.quantity}</span>
+                                <button onclick="changeQuantity(${item.id}, 1)">+</button>
+                            </div>
+                            <button class="remove-btn" onclick="removeFromCart(${item.id})">Eliminar</button>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span>$${getSubtotal().toFixed(2)}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Envío:</span>
+                        <span>$10.000</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span>$${(getSubtotal() + 5000).toFixed(2)}</span>
+                    </div>
+                    <button class="checkout-btn" onclick="checkout()">Finalizar Compra</button>
+                </div>
+            `;
+
+            cartContent.innerHTML = cartHTML;
+        }
+
+        // Cambiar cantidad
+        function changeQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCart();
+                    updateCartUI();
+                }
+            }
+        }
+
+        // Eliminar del carrito
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+            updateCartUI();
+        }
+
+        // Calcular subtotal
+        function getSubtotal() {
+            return cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        }
+
+        // Finalizar compra
+        function checkout() {
+            const total = (getSubtotal() + 5).toFixed(2);
+            alert(`¡Compra realizada con éxito!\n\nTotal: $${total}\n\nGracias por comprar en Peluches de Navidad. 🎄🎁`);
+            cart = [];
+            updateCartUI();
+            showSection('home');
+        }
+
+        // Inicializar
+        loadHighlighted();
+        updateCartUI();
+    </script>
+</body>
+</html>
